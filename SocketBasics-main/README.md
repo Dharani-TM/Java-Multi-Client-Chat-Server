@@ -52,12 +52,3 @@ A Java socket programming project built from scratch to learn TCP sockets, block
 
 ### v0.9 — Disconnect cleanup
 - Cleanup on disconnect handled in a `finally` block, removing the client's username key from the registry regardless of graceful (`readLine()` returns `null`) or abrupt (`IOException`) exit — so the server never writes to a dead socket.
-
-## Planned
-
-- **v1.0 — Private messaging**: direct lookup and write to a single client's writer via the registry.
-- **Future**: revisit the blocking-I/O thread-per-connection ceiling — options include Java NIO (`Selector`-based non-blocking I/O) or virtual threads (Project Loom, Java 21+) to decouple thread count from concurrent connection count.
-
-## Notes
-
-Built incrementally, one concept at a time, without copying code — each version above was reached by hitting a real limitation of the previous one first (blocking accept, checked exceptions in lambdas, single-message connections, unbounded thread growth, shared mutable state across threads) and fixing it deliberately.
